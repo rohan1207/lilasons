@@ -8,7 +8,7 @@ import SectionEyebrow from "@/components/layout/SectionEyebrow";
 import ProjectImageSlideshow from "@/components/projects/ProjectImageSlideshow";
 import ProjectGallery from "@/components/projects/ProjectGallery";
 import ImperiumHomeEmbed from "@/components/imperium/ImperiumHomeEmbed";
-import { CONTACT } from "@/lib/brand";
+import { BRAND, CONTACT } from "@/lib/brand";
 import IconArrow from "@/components/IconArrow";
 import {
   getAdjacentProjects,
