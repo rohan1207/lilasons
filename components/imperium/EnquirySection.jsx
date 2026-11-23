@@ -54,14 +54,8 @@ export default function EnquirySection() {
               {ENQUIRY.body}
             </p>
 
-            {/* Phone: compact contact row */}
-            <div className="mt-4 grid grid-cols-2 gap-2 sm:hidden">
-              <a
-                href={`tel:${IMPERIUM.phones[0].replace(/\s/g, "")}`}
-                className="flex min-h-11 items-center justify-center gap-2 rounded-full bg-white px-3 text-[12px] font-semibold text-[var(--imp-ink)] ring-1 ring-black/[0.06]"
-              >
-                Call
-              </a>
+            {/* Mobile WhatsApp */}
+            <div className="mt-4 sm:hidden">
               <a
                 href={IMPERIUM.whatsapp}
                 target="_blank"
@@ -73,23 +67,8 @@ export default function EnquirySection() {
               </a>
             </div>
 
-            {/* Desktop / tablet contact stack */}
+            {/* Desktop / tablet email */}
             <div className="mt-8 hidden space-y-2 sm:block">
-              <a
-                href={`tel:${IMPERIUM.phones[0].replace(/\s/g, "")}`}
-                className="flex min-h-12 items-center gap-3 py-1 text-[14px] font-medium text-[var(--imp-ink)] transition hover:opacity-80"
-              >
-                <span
-                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full"
-                  style={{ backgroundColor: ICON_BG, color: GOLD }}
-                  aria-hidden
-                >
-                  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.7">
-                    <path d="M6.5 4.5h3l1.5 4-2 1.5a12 12 0 0 0 5.5 5.5l1.5-2 4 1.5v3a2 2 0 0 1-2 2A14.5 14.5 0 0 1 4.5 6.5a2 2 0 0 1 2-2Z" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </span>
-                {IMPERIUM.phones[0]}
-              </a>
               <a
                 href={`mailto:${IMPERIUM.email}`}
                 className="flex min-h-12 items-center gap-3 py-1 text-[14px] font-medium text-[var(--imp-ink)] transition hover:opacity-80"

@@ -138,7 +138,7 @@ export default function Showcase() {
                     {stat.value}
                     {stat.suffix}
                   </p>
-                  <p className="type-label mt-1.5 max-w-[12ch] text-[9px] sm:text-[10px]">
+                  <p className="type-label mt-1.5 max-w-[18ch] text-[9px] sm:text-[10px]">
                     {stat.label}
                   </p>
                 </div>

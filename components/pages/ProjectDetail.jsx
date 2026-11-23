@@ -8,7 +8,7 @@ import SectionEyebrow from "@/components/layout/SectionEyebrow";
 import ProjectImageSlideshow from "@/components/projects/ProjectImageSlideshow";
 import ProjectGallery from "@/components/projects/ProjectGallery";
 import ImperiumHomeEmbed from "@/components/imperium/ImperiumHomeEmbed";
-import { BRAND, CONTACT } from "@/lib/brand";
+import { CONTACT } from "@/lib/brand";
 import IconArrow from "@/components/IconArrow";
 import {
   getAdjacentProjects,
@@ -39,14 +39,12 @@ export default function ProjectDetail({ project }) {
     project.address ? { label: "Address", value: project.address } : null,
   ].filter(Boolean);
 
-  const contacts = project.contacts?.length
-    ? project.contacts
-    : project.phone
-      ? [{ name: null, phones: [project.phone] }]
-      : [];
-  const primaryPhone = contacts[0]?.phones?.[0]
-    ? `+91 ${contacts[0].phones[0]}`
-    : BRAND.phones[0];
+  const contacts =
+    !project.hideContactNumbers && project.contacts?.length
+      ? project.contacts
+      : project.phone && !project.hideContactNumbers
+        ? [{ name: null, phones: [project.phone] }]
+        : [];
   const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
     project.address || project.title,
   )}`;
@@ -173,11 +171,11 @@ export default function ProjectDetail({ project }) {
                 ))}
               </dl>
 
-              <div className="mt-8 space-y-4 border-t border-black/10 pt-6 text-sm">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-neutral-700">
-                  {CONTACT.title}
-                </p>
-                {contacts.length > 0 ? (
+              {contacts.length > 0 ? (
+                <div className="mt-8 space-y-4 border-t border-black/10 pt-6 text-sm">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-neutral-700">
+                    {CONTACT.title}
+                  </p>
                   <ul className="space-y-3">
                     {contacts.map((person) => (
                       <li key={`${person.name || "contact"}-${person.phones.join("-")}`}>
@@ -201,15 +199,8 @@ export default function ProjectDetail({ project }) {
                       </li>
                     ))}
                   </ul>
-                ) : (
-                  <a
-                    href={`tel:${primaryPhone.replace(/\s/g, "")}`}
-                    className="block font-medium text-[#0a0a0a] transition hover:opacity-70"
-                  >
-                    {primaryPhone}
-                  </a>
-                )}
-              </div>
+                </div>
+              ) : null}
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap lg:flex-col">
                 {project.status === "Upcoming" && (
