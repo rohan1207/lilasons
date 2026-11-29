@@ -1,6 +1,7 @@
 import HomeHero from "@/components/imperium/HomeHero";
 import Overview from "@/components/imperium/Overview";
 import Highlights from "@/components/imperium/Highlights";
+import AirportRunway from "@/components/imperium/AirportRunway";
 import SignatureScale from "@/components/imperium/SignatureScale";
 import Corridor from "@/components/imperium/Corridor";
 import LocationMap from "@/components/imperium/LocationMap";
@@ -18,6 +19,7 @@ export default function ImperiumHomeEmbed() {
       <HomeHero />
       <Overview />
       <Highlights />
+      <AirportRunway />
       <SignatureScale />
       <Corridor />
       <LocationMap />
