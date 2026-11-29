@@ -60,19 +60,22 @@ export default function Overview() {
       </div>
 
       {/* Airport connectivity strip */}
-      <div className="relative overflow-hidden" style={{ backgroundColor: INK }}>
+      <div
+        className="relative min-h-[220px] overflow-hidden sm:min-h-[260px] lg:min-h-[300px]"
+        style={{ backgroundColor: INK }}
+      >
         <div className="absolute inset-0">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={OVERVIEW.airportImage}
+            src={`${OVERVIEW.airportImage}?v=2`}
             alt=""
-            className="h-full w-full object-cover opacity-45"
+            className="h-full w-full object-cover object-center opacity-55"
             draggable={false}
             aria-hidden
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/55 to-black/35" aria-hidden />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/45 to-black/25" aria-hidden />
         </div>
-        <div className="relative z-[1] mx-auto flex max-w-[1500px] flex-col gap-3 px-5 py-10 sm:flex-row sm:items-end sm:justify-between sm:gap-8 sm:px-8 sm:py-12 lg:px-12 lg:py-14">
+        <div className="relative z-[1] mx-auto flex min-h-[220px] max-w-[1500px] flex-col justify-end gap-3 px-5 py-12 sm:min-h-[260px] sm:flex-row sm:items-end sm:justify-between sm:gap-8 sm:px-8 sm:py-14 lg:min-h-[300px] lg:px-12 lg:py-16">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/70">
               {OVERVIEW.airportKicker}
