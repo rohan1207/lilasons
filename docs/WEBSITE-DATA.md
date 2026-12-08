@@ -402,7 +402,7 @@ Gated development · Scenic surroundings · Modern infrastructure · Lifestyle a
 | 04 | Amrut Sai Solitaire | Completed | Commercial | — | Station Road |
 | 05 | Golden Heights | Ongoing | Luxury Living | — | Itkheda |
 | 06 | Lilasons Golden Estate | Ongoing | Plotted Development | — | Patoda, CSN |
-| 07 | Imperium Landmark | Upcoming | Commercial | — | Boutique offices & retail |
+| 07 | The Crown of Chhatrapati Sambhaji Nagar | Upcoming | Commercial | — | Boutique offices & retail |
 
 ---
 

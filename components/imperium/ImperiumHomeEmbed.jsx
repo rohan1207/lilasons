@@ -12,7 +12,7 @@ import Proximity from "@/components/imperium/Proximity";
 import Legacy from "@/components/imperium/Legacy";
 import EnquirySection from "@/components/imperium/EnquirySection";
 
-/** Full Imperium Landmark home experience (no Imperium nav/footer). */
+/** Full Crown project experience (no Imperium microsite nav/footer). */
 export default function ImperiumHomeEmbed() {
   return (
     <div className="imperium-root">

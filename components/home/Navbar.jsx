@@ -5,7 +5,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import BrandMark from "@/components/BrandMark";
-import { BRAND, NAV_PRIMARY, NAV_RESOURCES, PROJECT_NAV } from "@/lib/brand";
+import {
+  BRAND,
+  NAV_PRIMARY,
+  NAV_RESOURCES,
+  PROJECT_NAV_GROUPS,
+} from "@/lib/brand";
 
 const CONTACT = { label: "Contact", href: "/contact" };
 const ease = [0.22, 1, 0.36, 1];
@@ -133,20 +138,37 @@ export default function Navbar({ forceSolid = false }) {
                 </Link>
 
                 {link.children && projectsOpen && (
-                  <div className="absolute left-1/2 top-full z-30 w-[280px] -translate-x-1/2 pt-4">
-                    <div className="rounded-2xl border border-neutral-200 bg-[#efefef] px-5 py-4 shadow-[0_16px_40px_-24px_rgba(0,0,0,0.35)]">
-                      <ul className="space-y-2.5">
-                        {PROJECT_NAV.map((item) => (
-                          <li key={item.href}>
-                            <Link
-                              href={item.href}
-                              className="block text-[13px] font-medium tracking-[-0.01em] text-neutral-950 transition-colors hover:text-black"
-                            >
-                              {item.label}
-                            </Link>
-                          </li>
+                  <div className="absolute left-1/2 top-full z-30 w-[min(92vw,560px)] -translate-x-1/2 pt-4">
+                    <div className="rounded-2xl border border-neutral-200 bg-[#efefef] px-5 py-5 shadow-[0_16px_40px_-24px_rgba(0,0,0,0.35)] sm:px-6">
+                      <div className="grid gap-5 sm:grid-cols-3 sm:gap-6">
+                        {PROJECT_NAV_GROUPS.map((group) => (
+                          <div key={group.id}>
+                            <p className="type-label mb-2.5 text-[9px] !tracking-[0.14em] !text-neutral-600">
+                              {group.label}
+                            </p>
+                            <ul className="space-y-2">
+                              {group.items.map((item) => (
+                                <li key={item.href}>
+                                  <Link
+                                    href={item.href}
+                                    className="block text-[13px] font-medium leading-snug tracking-[-0.01em] text-neutral-950 transition-colors hover:text-black"
+                                  >
+                                    {item.label}
+                                  </Link>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
                         ))}
-                      </ul>
+                      </div>
+                      <div className="mt-5 border-t border-neutral-300/70 pt-3">
+                        <Link
+                          href="/projects"
+                          className="type-label text-[10px] !tracking-[0.12em] !text-neutral-700 transition-colors hover:!text-neutral-950"
+                        >
+                          View all projects →
+                        </Link>
+                      </div>
                     </div>
                   </div>
                 )}
@@ -221,26 +243,35 @@ export default function Navbar({ forceSolid = false }) {
                 </ul>
 
                 <div className="w-full bg-[#ebebeb]/60 px-0 py-6 sm:py-8 lg:flex-1 lg:px-10 lg:py-2">
-                  <p className="type-label mb-4 text-[11px] !text-neutral-900">
+                  <p className="type-label mb-5 text-[11px] !text-neutral-900">
                     Our Projects
                   </p>
-                  <ul className="space-y-3">
-                    {PROJECT_NAV.map((item) => (
-                      <li key={item.href}>
-                        <Link
-                          href={item.href}
-                          onClick={closeMega}
-                          className={`block text-[16px] font-medium tracking-[-0.015em] transition-colors sm:text-[18px] ${
-                            isActive(item.href)
-                              ? "text-[var(--gold-dark)]"
-                              : "text-neutral-950 hover:text-black"
-                          }`}
-                        >
-                          {item.label}
-                        </Link>
-                      </li>
+                  <div className="space-y-6">
+                    {PROJECT_NAV_GROUPS.map((group) => (
+                      <div key={group.id}>
+                        <p className="type-label mb-2.5 text-[10px] !tracking-[0.14em] !text-neutral-600">
+                          {group.label}
+                        </p>
+                        <ul className="space-y-2.5">
+                          {group.items.map((item) => (
+                            <li key={item.href}>
+                              <Link
+                                href={item.href}
+                                onClick={closeMega}
+                                className={`block text-[16px] font-medium tracking-[-0.015em] transition-colors sm:text-[18px] ${
+                                  isActive(item.href)
+                                    ? "text-[var(--gold-dark)]"
+                                    : "text-neutral-950 hover:text-black"
+                                }`}
+                              >
+                                {item.label}
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
                     ))}
-                  </ul>
+                  </div>
 
                   <div className="mt-10 border-t border-neutral-300/70 pt-8">
                     <p className="type-label mb-4 text-[11px] !text-neutral-900">

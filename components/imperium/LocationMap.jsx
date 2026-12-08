@@ -22,7 +22,7 @@ export default function LocationMap() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/location/hero-map.png?v=3"
-            alt="Illustrated location map of Imperium Landmark on Jalna Road with nearby landmarks"
+            alt="Illustrated location map of The Crown of Chhatrapati Sambhaji Nagar on Jalna Road with nearby landmarks"
             className="mx-auto h-auto w-full max-w-full object-contain object-center"
             draggable={false}
           />

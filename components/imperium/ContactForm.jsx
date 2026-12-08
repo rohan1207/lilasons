@@ -21,7 +21,7 @@ export default function ContactForm({ compact = false }) {
   const onSubmit = (event) => {
     event.preventDefault();
     if (!name.trim() || !phone.trim()) return;
-    const subject = encodeURIComponent(`Imperium Landmark enquiry — ${interest}`);
+    const subject = encodeURIComponent(`The Crown of Chhatrapati Sambhaji Nagar enquiry — ${interest}`);
     const body = encodeURIComponent(
       [
         `Name: ${name.trim()}`,

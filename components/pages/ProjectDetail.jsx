@@ -49,7 +49,7 @@ export default function ProjectDetail({ project }) {
     project.address || project.title,
   )}`;
 
-  /* Imperium Landmark — full Imperium home experience inside Lilasons shell */
+  /* The Crown — full project experience inside Lilasons shell */
   if (project.slug === "imperium-landmark") {
     return (
       <PageShell showTestimonials={false}>

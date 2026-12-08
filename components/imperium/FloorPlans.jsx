@@ -58,7 +58,7 @@ function DownloadIcon() {
 function triggerPlanDownload(url = PLANS.downloadHref) {
   const link = document.createElement("a");
   link.href = url;
-  link.download = "Imperium-Landmark-Floor-Plan.pdf";
+  link.download = "The-Crown-Floor-Plan.pdf";
   link.rel = "noopener";
   document.body.appendChild(link);
   link.click();
@@ -319,7 +319,7 @@ export default function FloorPlans() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={`${planImage}?v=3`}
-              alt="Imperium Landmark floor plan"
+              alt="The Crown of Chhatrapati Sambhaji Nagar floor plan"
               className="h-auto w-full max-w-full rounded-[1rem] object-contain object-center sm:rounded-[1.25rem]"
               draggable={false}
             />
