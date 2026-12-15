@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { IMPERIUM } from "@/lib/imperium";
 import { goldGradient } from "@/components/imperium/theme";
+import { submitLeadClient } from "@/lib/leads/clientSubmit";
 
 const INTERESTS = [
   { id: "office", label: "Boutique office", short: "Office" },
@@ -17,23 +17,41 @@ export default function ContactForm({ compact = false }) {
   const [email, setEmail] = useState("");
   const [interest, setInterest] = useState(INTERESTS[0].label);
   const [note, setNote] = useState("");
+  const [status, setStatus] = useState("idle");
+  const [error, setError] = useState("");
 
-  const onSubmit = (event) => {
+  const onSubmit = async (event) => {
     event.preventDefault();
-    if (!name.trim() || !phone.trim()) return;
-    const subject = encodeURIComponent(`The Crown of Chhatrapati Sambhaji Nagar enquiry — ${interest}`);
-    const body = encodeURIComponent(
-      [
-        `Name: ${name.trim()}`,
-        `Phone: ${phone.trim()}`,
-        email.trim() ? `Email: ${email.trim()}` : null,
-        `Interest: ${interest}`,
-        note.trim() ? `Note: ${note.trim()}` : null,
-      ]
-        .filter(Boolean)
-        .join("\n"),
-    );
-    window.location.href = `mailto:${IMPERIUM.email}?subject=${subject}&body=${body}`;
+    if (!name.trim() || !phone.trim() || !email.trim()) {
+      setError("Please fill name, email and phone.");
+      setStatus("error");
+      return;
+    }
+
+    setStatus("loading");
+    setError("");
+    try {
+      await submitLeadClient({
+        name: name.trim(),
+        email: email.trim(),
+        phone: phone.trim(),
+        interest,
+        message: note.trim(),
+        project: "The Crown of Chhatrapati Sambhaji Nagar",
+        projectKey: "imperium-landmark",
+        sourceForm: "Crown enquiry form",
+        type: "enquiry",
+      });
+      setStatus("success");
+      setName("");
+      setPhone("");
+      setEmail("");
+      setInterest(INTERESTS[0].label);
+      setNote("");
+    } catch (err) {
+      setStatus("error");
+      setError(err?.message || "Could not submit. Please try again.");
+    }
   };
 
   const field =
@@ -64,7 +82,7 @@ export default function ContactForm({ compact = false }) {
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             className={field}
-            placeholder="Phone"
+            placeholder="10-digit mobile"
             inputMode="tel"
             autoComplete="tel"
           />
@@ -77,10 +95,11 @@ export default function ContactForm({ compact = false }) {
         </span>
         <input
           type="email"
+          required
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           className={field}
-          placeholder="Email (optional)"
+          placeholder="Email"
           autoComplete="email"
         />
       </label>
@@ -125,14 +144,24 @@ export default function ContactForm({ compact = false }) {
 
       <button
         type="submit"
-        className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full px-6 text-[12px] font-semibold uppercase tracking-[0.12em] text-white shadow-[0_14px_30px_-14px_rgba(162,132,77,0.75)] transition hover:brightness-105 sm:h-12 sm:w-auto"
+        disabled={status === "loading"}
+        className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full px-6 text-[12px] font-semibold uppercase tracking-[0.12em] text-white shadow-[0_14px_30px_-14px_rgba(162,132,77,0.75)] transition hover:brightness-105 disabled:opacity-60 sm:h-12 sm:w-auto"
         style={{
           background: goldGradient,
         }}
       >
-        Send Enquiry
+        {status === "loading" ? "Sending…" : "Send Enquiry"}
         <span aria-hidden>→</span>
       </button>
+
+      {status === "success" ? (
+        <p className="text-[13px] text-[#3f3f3f]">
+          Thank you — our team will contact you shortly.
+        </p>
+      ) : null}
+      {status === "error" ? (
+        <p className="text-[13px] text-red-700">{error}</p>
+      ) : null}
     </form>
   );
 }

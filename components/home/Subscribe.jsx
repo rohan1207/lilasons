@@ -2,23 +2,35 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { BRAND, HOME } from "@/lib/brand";
+import { HOME } from "@/lib/brand";
+import { submitLeadClient } from "@/lib/leads/clientSubmit";
 
 const ease = [0.22, 1, 0.36, 1];
 
 export default function Subscribe() {
   const [email, setEmail] = useState("");
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState("idle");
+  const [error, setError] = useState("");
 
-  const onSubmit = (e) => {
+  const onSubmit = async (e) => {
     e.preventDefault();
     if (!email.trim()) return;
-    const subject = encodeURIComponent("Subscribe — housing offers");
-    const body = encodeURIComponent(
-      `Please add me to offers updates.\n\nEmail: ${email.trim()}`,
-    );
-    window.location.href = `mailto:${BRAND.email}?subject=${subject}&body=${body}`;
-    setSent(true);
+    setStatus("loading");
+    setError("");
+    try {
+      await submitLeadClient({
+        email: email.trim(),
+        project: "Lilasons RR Realty",
+        sourceForm: "Subscribe",
+        type: "subscribe",
+        message: "Please add me to housing offers updates.",
+      });
+      setStatus("success");
+      setEmail("");
+    } catch (err) {
+      setStatus("error");
+      setError(err?.message || "Could not subscribe. Please try again.");
+    }
   };
 
   return (
@@ -62,16 +74,20 @@ export default function Subscribe() {
             />
             <button
               type="submit"
-              className="type-button btn-pill btn-shine btn-solid shrink-0"
+              disabled={status === "loading"}
+              className="type-button btn-pill btn-shine btn-solid shrink-0 disabled:opacity-60"
             >
-              {HOME.subscribeCta}
+              {status === "loading" ? "Sending…" : HOME.subscribeCta}
             </button>
           </form>
-          {sent && (
+          {status === "success" ? (
             <p className="mt-4 text-[13px] text-neutral-700">
-              Opening your email client to reach {BRAND.email}…
+              You&apos;re on the list — thank you.
             </p>
-          )}
+          ) : null}
+          {status === "error" ? (
+            <p className="mt-4 text-[13px] text-red-700">{error}</p>
+          ) : null}
         </motion.div>
       </div>
     </section>

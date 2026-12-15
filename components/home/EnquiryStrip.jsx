@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { BRAND } from "@/lib/brand";
+import { submitLeadClient } from "@/lib/leads/clientSubmit";
 
 const INTERESTS = ["Residential", "Commercial", "Plots", "Other"];
 
@@ -16,32 +16,48 @@ export default function EnquiryStrip() {
     interest: "Residential",
     note: "",
   });
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState("idle");
+  const [error, setError] = useState("");
 
   const onChange = (event) => {
     const { name, value } = event.target;
     setForm((prev) => ({ ...prev, [name]: value }));
   };
 
-  const onSubmit = (event) => {
+  const onSubmit = async (event) => {
     event.preventDefault();
-    if (!form.name.trim() || !form.phone.trim()) return;
+    if (!form.name.trim() || !form.phone.trim() || !form.email.trim()) {
+      setError("Please fill name, email and phone.");
+      setStatus("error");
+      return;
+    }
 
-    const subject = encodeURIComponent(
-      `Dream home enquiry — ${form.interest} — ${form.name.trim()}`,
-    );
-    const body = encodeURIComponent(
-      [
-        `Name: ${form.name.trim()}`,
-        `Phone: ${form.phone.trim()}`,
-        `Email: ${form.email.trim() || "—"}`,
-        `Looking for: ${form.interest}`,
-        "",
-        form.note.trim() || "Please contact me about a Lilasons home.",
-      ].join("\n"),
-    );
-    window.location.href = `mailto:${BRAND.email}?subject=${subject}&body=${body}`;
-    setSent(true);
+    setStatus("loading");
+    setError("");
+    try {
+      await submitLeadClient({
+        name: form.name.trim(),
+        email: form.email.trim(),
+        phone: form.phone.trim(),
+        interest: form.interest,
+        message: form.note.trim() || "Please contact me about a Lilasons home.",
+        project: "Lilasons RR Realty",
+        projectKey: "",
+        sourceForm: "Home enquiry strip",
+        type: "enquiry",
+      });
+      setStatus("success");
+      setForm({
+        name: "",
+        phone: "",
+        email: "",
+        interest: "Residential",
+        note: "",
+      });
+    } catch (err) {
+      setStatus("error");
+      setError(err?.message || "Could not submit. Please try again.");
+    }
   };
 
   return (
@@ -73,7 +89,7 @@ export default function EnquiryStrip() {
                 Make your dream come true.
               </h2>
               <p className="mt-3 max-w-[28ch] text-[14px] leading-[1.6] text-neutral-600 sm:text-[16px]">
-                Contact us now. A name and a number are enough — we will call you back.
+                Share your details — we will call you back.
               </p>
             </div>
 
@@ -97,17 +113,18 @@ export default function EnquiryStrip() {
                   autoComplete="tel"
                   value={form.phone}
                   onChange={onChange}
-                  placeholder="Phone number"
+                  placeholder="10-digit mobile"
                   aria-label="Phone number"
                   className={fieldClass}
                 />
                 <input
                   name="email"
                   type="email"
+                  required
                   autoComplete="email"
                   value={form.email}
                   onChange={onChange}
-                  placeholder="Email, if you like"
+                  placeholder="Email"
                   aria-label="Email"
                   className={`${fieldClass} sm:col-span-2`}
                 />
@@ -148,14 +165,18 @@ export default function EnquiryStrip() {
               <div className="mt-4 flex flex-wrap items-center gap-3">
                 <button
                   type="submit"
-                  className="type-button btn-pill btn-shine btn-solid !h-11 !px-6 text-[11px]"
+                  disabled={status === "loading"}
+                  className="type-button btn-pill btn-shine btn-solid !h-11 !px-6 text-[11px] disabled:opacity-60"
                 >
-                  Contact us now
+                  {status === "loading" ? "Sending…" : "Contact us now"}
                 </button>
-                {sent ? (
+                {status === "success" ? (
                   <p className="text-[13px] text-neutral-600">
-                    Your email is opening to {BRAND.email}.
+                    Thank you — our team will contact you shortly.
                   </p>
+                ) : null}
+                {status === "error" ? (
+                  <p className="text-[13px] text-red-700">{error}</p>
                 ) : null}
               </div>
             </form>

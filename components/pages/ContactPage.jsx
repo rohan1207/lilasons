@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import PageShell from "@/components/layout/PageShell";
 import { BRAND, CONTACT } from "@/lib/brand";
+import { submitLeadClient } from "@/lib/leads/clientSubmit";
 
 const ease = [0.22, 1, 0.36, 1];
 
@@ -42,32 +43,48 @@ export default function ContactPage() {
     interest: INTERESTS[0],
     message: "",
   });
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState("idle"); // idle | loading | success | error
+  const [error, setError] = useState("");
 
   const onChange = (e) => {
     const { name, value } = e.target;
     setForm((prev) => ({ ...prev, [name]: value }));
   };
 
-  const onSubmit = (e) => {
+  const onSubmit = async (e) => {
     e.preventDefault();
-    if (!form.name.trim() || !form.email.trim() || !form.message.trim()) return;
+    if (!form.name.trim() || !form.email.trim() || !form.phone.trim() || !form.message.trim()) {
+      setError("Please fill name, email, phone and message.");
+      setStatus("error");
+      return;
+    }
 
-    const subject = encodeURIComponent(
-      `Website enquiry — ${form.interest} — ${form.name.trim()}`,
-    );
-    const body = encodeURIComponent(
-      [
-        `Name: ${form.name.trim()}`,
-        `Email: ${form.email.trim()}`,
-        `Phone: ${form.phone.trim() || "—"}`,
-        `Interest: ${form.interest}`,
-        "",
-        form.message.trim(),
-      ].join("\n"),
-    );
-    window.location.href = `mailto:${BRAND.email}?subject=${subject}&body=${body}`;
-    setSent(true);
+    setStatus("loading");
+    setError("");
+    try {
+      await submitLeadClient({
+        name: form.name.trim(),
+        email: form.email.trim(),
+        phone: form.phone.trim(),
+        interest: form.interest,
+        message: form.message.trim(),
+        project: "Lilasons RR Realty",
+        projectKey: "",
+        sourceForm: "Contact page",
+        type: "enquiry",
+      });
+      setStatus("success");
+      setForm({
+        name: "",
+        email: "",
+        phone: "",
+        interest: INTERESTS[0],
+        message: "",
+      });
+    } catch (err) {
+      setStatus("error");
+      setError(err?.message || "Could not submit. Please try again.");
+    }
   };
 
   return (
@@ -233,10 +250,11 @@ export default function ContactPage() {
                       id="contact-phone"
                       name="phone"
                       type="tel"
+                      required
                       autoComplete="tel"
                       value={form.phone}
                       onChange={onChange}
-                      placeholder="+91"
+                      placeholder="10-digit mobile"
                       className={fieldClass}
                     />
                   </div>
@@ -309,15 +327,19 @@ export default function ContactPage() {
                 <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center sm:justify-between">
                   <button
                     type="submit"
-                    className="type-button btn-pill btn-shine btn-solid w-full sm:w-auto"
+                    disabled={status === "loading"}
+                    className="type-button btn-pill btn-shine btn-solid w-full sm:w-auto disabled:opacity-60"
                   >
-                    Send enquiry
+                    {status === "loading" ? "Sending…" : "Send enquiry"}
                   </button>
-                  {sent && (
+                  {status === "success" ? (
                     <p className="text-[13px] text-neutral-700">
-                      Opening your email client to reach {BRAND.email}…
+                      Thank you — our team will contact you shortly.
                     </p>
-                  )}
+                  ) : null}
+                  {status === "error" ? (
+                    <p className="text-[13px] text-red-700">{error}</p>
+                  ) : null}
                 </div>
               </form>
             </div>

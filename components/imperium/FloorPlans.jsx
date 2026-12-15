@@ -115,6 +115,10 @@ function DownloadLeadModal({ open, onClose }) {
           name: name.trim(),
           email: email.trim(),
           phone: phone.trim(),
+          project: "The Crown of Chhatrapati Sambhaji Nagar",
+          projectKey: "imperium-landmark",
+          interest: "Floor plan download",
+          message: "Requested floor plan download",
         }),
       });
       const data = await res.json().catch(() => ({}));
