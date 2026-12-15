@@ -39,6 +39,12 @@ export async function POST(request) {
   return NextResponse.json({
     ok: true,
     mail: result.mail,
-    mdoc: result.mdoc,
+    mdoc: {
+      ok: result.mdoc?.ok,
+      skipped: result.mdoc?.skipped,
+      error: result.mdoc?.error,
+      id: result.mdoc?.id,
+      duplicate: result.mdoc?.duplicate,
+    },
   });
 }
