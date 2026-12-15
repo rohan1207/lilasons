@@ -29,6 +29,11 @@ export default function Footer() {
   const mapsHref = `https://www.google.com/maps/search/?api=1&query=${BRAND.mapsQuery}`;
 
   const scrollTop = () => {
+    const lenis = typeof window !== "undefined" ? window.__tskLenis : null;
+    if (lenis && typeof lenis.scrollTo === "function") {
+      lenis.scrollTo(0, { duration: 1.1 });
+      return;
+    }
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 

@@ -1,6 +1,7 @@
 import { Cormorant_Garamond, Inter_Tight } from "next/font/google";
 import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
+import ScrollRestoration from "@/components/ScrollRestoration";
 import MobileGate from "@/components/MobileGate";
 
 const interTight = Inter_Tight({
@@ -31,6 +32,7 @@ export default function RootLayout({ children }) {
     >
       <body className="min-h-full font-sans">
         <SmoothScroll>
+          <ScrollRestoration />
           <MobileGate>{children}</MobileGate>
         </SmoothScroll>
       </body>
