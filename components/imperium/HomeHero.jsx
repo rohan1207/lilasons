@@ -1,6 +1,20 @@
-import Link from "next/link";
+"use client";
+
 import { IMPERIUM } from "@/lib/imperium";
 import { goldGradient } from "@/components/imperium/theme";
+
+function scrollToEnquire(e) {
+  e.preventDefault();
+  const target = document.getElementById("enquire");
+  if (!target) return;
+
+  const lenis = window.__tskLenis;
+  if (lenis && typeof lenis.scrollTo === "function") {
+    lenis.scrollTo(target, { offset: -24, duration: 1.15 });
+    return;
+  }
+  target.scrollIntoView({ behavior: "smooth", block: "start" });
+}
 
 export default function HomeHero() {
   return (
@@ -29,28 +43,30 @@ export default function HomeHero() {
         aria-hidden
       />
 
-      {/* Phone: Enquiry Now — bottom center */}
+      {/* Phone: Enquire Now — scroll to on-page form */}
       <div className="absolute inset-x-0 bottom-0 z-[2] flex justify-center px-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] md:hidden">
-        <Link
-          href="/contact"
+        <a
+          href="#enquire"
+          onClick={scrollToEnquire}
           className="inline-flex h-11 max-w-full items-center justify-center gap-2 rounded-full px-6 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--imp-ink)] shadow-[0_12px_28px_-14px_rgba(0,0,0,0.5)] transition hover:brightness-105"
           style={{ background: goldGradient }}
         >
-          Enquiry Now
+          Enquire Now
           <span aria-hidden>→</span>
-        </Link>
+        </a>
       </div>
 
-      {/* Desktop: Enquiry Now — bottom center */}
+      {/* Desktop: Enquire Now — scroll to on-page form */}
       <div className="absolute inset-x-0 bottom-0 z-[2] hidden justify-center px-8 pb-10 md:flex lg:pb-12">
-        <Link
-          href="/contact"
+        <a
+          href="#enquire"
+          onClick={scrollToEnquire}
           className="inline-flex h-12 items-center justify-center gap-2 rounded-full px-8 text-[12px] font-semibold uppercase tracking-[0.14em] text-[var(--imp-ink)] shadow-[0_12px_28px_-14px_rgba(0,0,0,0.5)] transition hover:brightness-105"
           style={{ background: goldGradient }}
         >
-          Enquiry Now
+          Enquire Now
           <span aria-hidden>→</span>
-        </Link>
+        </a>
       </div>
 
       <h1 className="sr-only">{IMPERIUM.name}</h1>
