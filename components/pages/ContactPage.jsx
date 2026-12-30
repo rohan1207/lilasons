@@ -6,6 +6,8 @@ import { motion } from "framer-motion";
 import PageShell from "@/components/layout/PageShell";
 import { BRAND, CONTACT } from "@/lib/brand";
 import { submitLeadClient } from "@/lib/leads/clientSubmit";
+import ConsentCheckbox from "@/components/forms/ConsentCheckbox";
+import { CONSENT_ERROR } from "@/lib/consent";
 
 const ease = [0.22, 1, 0.36, 1];
 
@@ -43,6 +45,7 @@ export default function ContactPage() {
     interest: INTERESTS[0],
     message: "",
   });
+  const [consent, setConsent] = useState(false);
   const [status, setStatus] = useState("idle"); // idle | loading | success | error
   const [error, setError] = useState("");
 
@@ -55,6 +58,11 @@ export default function ContactPage() {
     e.preventDefault();
     if (!form.name.trim() || !form.email.trim() || !form.phone.trim() || !form.message.trim()) {
       setError("Please fill name, email, phone and message.");
+      setStatus("error");
+      return;
+    }
+    if (!consent) {
+      setError(CONSENT_ERROR);
       setStatus("error");
       return;
     }
@@ -72,8 +80,10 @@ export default function ContactPage() {
         projectKey: "",
         sourceForm: "Contact page",
         type: "enquiry",
+        consent: true,
       });
       setStatus("success");
+      setConsent(false);
       setForm({
         name: "",
         email: "",
@@ -323,6 +333,12 @@ export default function ContactPage() {
                     className="w-full resize-y rounded-[1.25rem] border border-neutral-300 bg-white px-5 py-4 text-[14px] leading-relaxed text-neutral-950 outline-none transition-colors placeholder:text-neutral-500 focus:border-neutral-950"
                   />
                 </div>
+
+                <ConsentCheckbox
+                  id="contact-consent"
+                  checked={consent}
+                  onChange={setConsent}
+                />
 
                 <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center sm:justify-between">
                   <button

@@ -1,11 +1,32 @@
 import CompanyPage from "@/components/pages/CompanyPage";
+import JsonLd from "@/components/seo/JsonLd";
+import { breadcrumbLd, pageMeta } from "@/lib/seo";
 
-export const metadata = {
-  title: "Our Company | Lilasons RR Realty Developers",
+export const metadata = pageMeta({
+  title: "About Lilasons Group — Builders Since 1971",
   description:
-    "30 Years and Counting — the Lilasons Group story, state-of-the-art design, and Lilasons Cares.",
-};
+    "The Lilasons Group story: building in Chhatrapati Sambhaji Nagar (Aurangabad) since 1971, with RERA-compliant delivery, thoughtful design and Lilasons Cares.",
+  path: "/our-company",
+  keywords: [
+    "about Lilasons Group",
+    "Lilasons Group history",
+    "Lilasons since 1971",
+    "Lilasons Cares",
+    "real estate company Aurangabad",
+    "oldest builders in Aurangabad",
+  ],
+});
 
 export default function Page() {
-  return <CompanyPage />;
+  return (
+    <>
+      <JsonLd
+        data={breadcrumbLd([
+          { name: "Home", path: "/" },
+          { name: "Our Company", path: "/our-company" },
+        ])}
+      />
+      <CompanyPage />
+    </>
+  );
 }

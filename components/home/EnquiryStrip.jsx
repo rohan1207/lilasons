@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { submitLeadClient } from "@/lib/leads/clientSubmit";
+import ConsentCheckbox from "@/components/forms/ConsentCheckbox";
+import { CONSENT_ERROR } from "@/lib/consent";
 
 const INTERESTS = ["Residential", "Commercial", "Plots", "Other"];
 
@@ -16,6 +18,7 @@ export default function EnquiryStrip() {
     interest: "Residential",
     note: "",
   });
+  const [consent, setConsent] = useState(false);
   const [status, setStatus] = useState("idle");
   const [error, setError] = useState("");
 
@@ -28,6 +31,11 @@ export default function EnquiryStrip() {
     event.preventDefault();
     if (!form.name.trim() || !form.phone.trim() || !form.email.trim()) {
       setError("Please fill name, email and phone.");
+      setStatus("error");
+      return;
+    }
+    if (!consent) {
+      setError(CONSENT_ERROR);
       setStatus("error");
       return;
     }
@@ -45,8 +53,10 @@ export default function EnquiryStrip() {
         projectKey: "",
         sourceForm: "Home enquiry strip",
         type: "enquiry",
+        consent: true,
       });
       setStatus("success");
+      setConsent(false);
       setForm({
         name: "",
         phone: "",
@@ -160,6 +170,13 @@ export default function EnquiryStrip() {
                 placeholder="A short note — 2 BHK, plot, office…"
                 aria-label="Short note"
                 className={`${fieldClass} mt-3`}
+              />
+
+              <ConsentCheckbox
+                id="home-enquiry-consent"
+                checked={consent}
+                onChange={setConsent}
+                className="mt-4"
               />
 
               <div className="mt-4 flex flex-wrap items-center gap-3">

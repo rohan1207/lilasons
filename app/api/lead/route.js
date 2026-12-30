@@ -24,12 +24,16 @@ export async function POST(request) {
     message: payload?.message,
     sourceForm: payload?.sourceForm,
     type: payload?.type,
+    consent: payload?.consent,
   });
 
   if (!result.ok) {
-    const status = result.error?.includes("required") || result.error?.includes("valid")
-      ? 400
-      : 502;
+    const status =
+      result.error?.includes("required") ||
+      result.error?.includes("valid") ||
+      result.error?.includes("authorise")
+        ? 400
+        : 502;
     return NextResponse.json(
       { ok: false, error: result.error, mail: result.mail, mdoc: result.mdoc },
       { status },

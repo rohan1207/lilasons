@@ -2,9 +2,10 @@ import LegalPage from "@/components/pages/LegalPage";
 import { TERMS } from "@/lib/legal";
 
 export const metadata = {
-  title: "Terms & Conditions | Lilasons RR Realty Developers",
+  title: "Terms & Conditions",
   description:
     "Terms of use for the Lilasons RR Realty Developers website, project information, and enquiries.",
+  alternates: { canonical: "/terms-and-conditions" },
 };
 
 export default function Page() {

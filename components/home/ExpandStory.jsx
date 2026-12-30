@@ -4,15 +4,23 @@ import { useState } from "react";
 import ScrollExpand from "@/components/home/ScrollExpand";
 import { EXPAND, HOME } from "@/lib/brand";
 import { submitLeadClient } from "@/lib/leads/clientSubmit";
+import ConsentCheckbox from "@/components/forms/ConsentCheckbox";
+import { CONSENT_ERROR } from "@/lib/consent";
 
 export default function ExpandStory() {
   const [email, setEmail] = useState("");
+  const [consent, setConsent] = useState(false);
   const [status, setStatus] = useState("idle");
   const [error, setError] = useState("");
 
   const onSubmit = async (e) => {
     e.preventDefault();
     if (!email.trim()) return;
+    if (!consent) {
+      setError(CONSENT_ERROR);
+      setStatus("error");
+      return;
+    }
     setStatus("loading");
     setError("");
     try {
@@ -22,9 +30,11 @@ export default function ExpandStory() {
         sourceForm: "Promise subscribe",
         type: "subscribe",
         message: "Please add me to housing offers updates.",
+        consent: true,
       });
       setStatus("success");
       setEmail("");
+      setConsent(false);
     } catch (err) {
       setStatus("error");
       setError(err?.message || "Could not subscribe. Please try again.");
@@ -78,27 +88,35 @@ export default function ExpandStory() {
 
           <form
             onSubmit={onSubmit}
-            className="mt-7 flex w-full max-w-md flex-col gap-3 sm:mt-8 sm:flex-row sm:items-stretch sm:justify-center"
+            className="mt-7 flex w-full max-w-md flex-col items-stretch gap-3 sm:mt-8"
           >
-            <label className="sr-only" htmlFor="promise-subscribe-email">
-              {HOME.subscribePlaceholder}
-            </label>
-            <input
-              id="promise-subscribe-email"
-              type="email"
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder={HOME.subscribePlaceholder}
-              className="h-12 w-full rounded-full border border-white/35 bg-white/95 px-5 text-[14px] text-neutral-950 outline-none backdrop-blur-sm transition-colors placeholder:text-neutral-500 focus:border-white sm:max-w-[16rem]"
+            <div className="flex w-full flex-col gap-3 sm:flex-row sm:items-stretch sm:justify-center">
+              <label className="sr-only" htmlFor="promise-subscribe-email">
+                {HOME.subscribePlaceholder}
+              </label>
+              <input
+                id="promise-subscribe-email"
+                type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder={HOME.subscribePlaceholder}
+                className="h-12 w-full rounded-full border border-white/35 bg-white/95 px-5 text-[14px] text-neutral-950 outline-none backdrop-blur-sm transition-colors placeholder:text-neutral-500 focus:border-white sm:max-w-[16rem]"
+              />
+              <button
+                type="submit"
+                disabled={status === "loading"}
+                className="type-button btn-pill btn-shine btn-solid shrink-0 disabled:opacity-60"
+              >
+                {status === "loading" ? "Sending…" : HOME.subscribeCta}
+              </button>
+            </div>
+            <ConsentCheckbox
+              id="promise-subscribe-consent"
+              checked={consent}
+              onChange={setConsent}
+              tone="dark"
             />
-            <button
-              type="submit"
-              disabled={status === "loading"}
-              className="type-button btn-pill btn-shine btn-solid shrink-0 disabled:opacity-60"
-            >
-              {status === "loading" ? "Sending…" : HOME.subscribeCta}
-            </button>
           </form>
           {status === "success" ? (
             <p className="mt-3 text-[12px] text-white/85 sm:text-[13px]">

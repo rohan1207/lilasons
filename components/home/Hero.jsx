@@ -427,6 +427,9 @@ export default function Hero() {
               Lilasons RR Realty · Chhatrapati Sambhaji Nagar
             </p>
             <h1 className="type-heading mx-auto max-w-[12ch] text-[clamp(2.15rem,8.2vw,7rem)] leading-[0.9] text-neutral-950">
+              <span className="sr-only">
+                {BRAND.name} — Real Estate Developers in Chhatrapati Sambhaji Nagar (Aurangabad):{" "}
+              </span>
               {BRAND.headline}
             </h1>
           </div>

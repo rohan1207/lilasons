@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { goldGradient } from "@/components/imperium/theme";
 import { submitLeadClient } from "@/lib/leads/clientSubmit";
+import ConsentCheckbox from "@/components/forms/ConsentCheckbox";
+import { CONSENT_ERROR } from "@/lib/consent";
 
 const INTERESTS = [
   { id: "office", label: "Boutique office", short: "Office" },
@@ -17,6 +19,7 @@ export default function ContactForm({ compact = false }) {
   const [email, setEmail] = useState("");
   const [interest, setInterest] = useState(INTERESTS[0].label);
   const [note, setNote] = useState("");
+  const [consent, setConsent] = useState(false);
   const [status, setStatus] = useState("idle");
   const [error, setError] = useState("");
 
@@ -24,6 +27,11 @@ export default function ContactForm({ compact = false }) {
     event.preventDefault();
     if (!name.trim() || !phone.trim() || !email.trim()) {
       setError("Please fill name, email and phone.");
+      setStatus("error");
+      return;
+    }
+    if (!consent) {
+      setError(CONSENT_ERROR);
       setStatus("error");
       return;
     }
@@ -41,6 +49,7 @@ export default function ContactForm({ compact = false }) {
         projectKey: "imperium-landmark",
         sourceForm: "Crown enquiry form",
         type: "enquiry",
+        consent: true,
       });
       setStatus("success");
       setName("");
@@ -48,6 +57,7 @@ export default function ContactForm({ compact = false }) {
       setEmail("");
       setInterest(INTERESTS[0].label);
       setNote("");
+      setConsent(false);
     } catch (err) {
       setStatus("error");
       setError(err?.message || "Could not submit. Please try again.");
@@ -141,6 +151,13 @@ export default function ContactForm({ compact = false }) {
           />
         </label>
       ) : null}
+
+      <ConsentCheckbox
+        id="crown-enquiry-consent"
+        checked={consent}
+        onChange={setConsent}
+        tone="imperium"
+      />
 
       <button
         type="submit"

@@ -1,10 +1,17 @@
 import WalkthroughPage from "@/components/pages/WalkthroughPage";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata = {
-  title: "Walkthrough | Lilasons RR Realty Developers",
+export const metadata = pageMeta({
+  title: "Project Walkthrough Videos",
   description:
-    "Lilasons intro video, Amrut Sai Gold Star, and Amrut Sai Solitaire walkthroughs.",
-};
+    "Video walkthroughs of Lilasons projects in Chhatrapati Sambhaji Nagar (Aurangabad), including Amrut Sai Gold Star in Golwadi and Amrut Sai Solitaire.",
+  path: "/walkthrough",
+  keywords: [
+    "Amrut Sai Gold Star walkthrough",
+    "Amrut Sai Solitaire video",
+    "flat walkthrough Aurangabad",
+  ],
+});
 
 export default function Page() {
   return <WalkthroughPage />;

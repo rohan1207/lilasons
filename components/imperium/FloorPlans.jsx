@@ -3,6 +3,8 @@
 import { useEffect, useId, useState } from "react";
 import { PLANS } from "@/lib/imperium";
 import { GOLD, STONE, goldGradient } from "@/components/imperium/theme";
+import ConsentCheckbox from "@/components/forms/ConsentCheckbox";
+import { CONSENT_ERROR } from "@/lib/consent";
 
 function FeatureIcon({ type }) {
   const common = {
@@ -70,6 +72,7 @@ function DownloadLeadModal({ open, onClose }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
+  const [consent, setConsent] = useState(false);
   const [status, setStatus] = useState("idle"); // idle | loading | error
   const [error, setError] = useState("");
 
@@ -91,6 +94,7 @@ function DownloadLeadModal({ open, onClose }) {
     if (!open) {
       setStatus("idle");
       setError("");
+      setConsent(false);
     }
   }, [open]);
 
@@ -100,6 +104,11 @@ function DownloadLeadModal({ open, onClose }) {
     e.preventDefault();
     if (!name.trim() || !email.trim() || !phone.trim()) {
       setError("Please fill name, email and phone.");
+      setStatus("error");
+      return;
+    }
+    if (!consent) {
+      setError(CONSENT_ERROR);
       setStatus("error");
       return;
     }
@@ -119,6 +128,7 @@ function DownloadLeadModal({ open, onClose }) {
           projectKey: "imperium-landmark",
           interest: "Floor plan download",
           message: "Requested floor plan download",
+          consent: true,
         }),
       });
       const data = await res.json().catch(() => ({}));
@@ -131,6 +141,7 @@ function DownloadLeadModal({ open, onClose }) {
       setName("");
       setEmail("");
       setPhone("");
+      setConsent(false);
       setStatus("idle");
     } catch (err) {
       setStatus("error");
@@ -155,7 +166,7 @@ function DownloadLeadModal({ open, onClose }) {
         onClick={onClose}
       />
 
-      <div className="relative z-[1] w-full max-w-md overflow-hidden rounded-[1.15rem] bg-white p-5 shadow-[0_24px_60px_-28px_rgba(10,10,10,0.55)] sm:p-7">
+      <div className="relative z-[1] max-h-[min(92dvh,44rem)] w-full max-w-md overflow-y-auto rounded-[1.15rem] bg-white p-5 shadow-[0_24px_60px_-28px_rgba(10,10,10,0.55)] sm:p-7">
         <div className="flex items-start justify-between gap-3">
           <div>
             <p className="text-[10px] font-semibold uppercase tracking-[0.16em]" style={{ color: GOLD }}>
@@ -228,6 +239,13 @@ function DownloadLeadModal({ open, onClose }) {
               autoComplete="tel"
             />
           </label>
+
+          <ConsentCheckbox
+            id="floor-plan-consent"
+            checked={consent}
+            onChange={setConsent}
+            tone="imperium"
+          />
 
           {status === "error" && error ? (
             <p className="text-[12px] font-medium text-red-700">{error}</p>

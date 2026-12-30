@@ -2,9 +2,10 @@ import LegalPage from "@/components/pages/LegalPage";
 import { PRIVACY } from "@/lib/legal";
 
 export const metadata = {
-  title: "Privacy Policy | Lilasons RR Realty Developers",
+  title: "Privacy Policy",
   description:
     "How Lilasons RR Realty Developers collects, uses, and protects personal information from website enquiries and visits.",
+  alternates: { canonical: "/privacy-policy" },
 };
 
 export default function Page() {

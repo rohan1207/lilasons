@@ -24,11 +24,14 @@ export async function POST(request) {
     message: payload?.message || "Requested floor plan download",
     sourceForm: "Floor plan download",
     type: "enquiry",
+    consent: payload?.consent,
   });
 
   if (!result.ok) {
     const status =
-      result.error?.includes("required") || result.error?.includes("valid")
+      result.error?.includes("required") ||
+      result.error?.includes("valid") ||
+      result.error?.includes("authorise")
         ? 400
         : 502;
     return NextResponse.json(

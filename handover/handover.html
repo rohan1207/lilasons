@@ -1,0 +1,458 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Lilasons RR Realty Developers — Website Handover Document</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  @page { size: A4; margin: 0; }
+  :root {
+    --gold: #C59D5F; --gold-l: #E8C67C; --gold-d: #8A6A3A;
+    --ink: #0a0a0a; --text: #2b2b2b; --muted: #6b6b6b; --line: #e7e2d9; --soft: #faf7f2;
+  }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: "Inter", "Segoe UI", Arial, sans-serif; color: var(--text); font-size: 9.6pt; line-height: 1.5; }
+  .serif { font-family: "Cormorant Garamond", Georgia, serif; }
+
+  .page { width: 210mm; height: 297mm; overflow: hidden; padding: 15mm 17mm 20mm; position: relative; page-break-after: always; break-after: page; }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+  .page-foot { position: absolute; left: 18mm; right: 18mm; bottom: 10mm; display: flex; justify-content: space-between; font-size: 7.5pt; letter-spacing: .14em; text-transform: uppercase; color: #9a9a9a; border-top: 1px solid var(--line); padding-top: 3mm; }
+
+  /* Cover */
+  .cover { background: var(--ink); color: #fff; display: flex; flex-direction: column; padding: 24mm 20mm; overflow: hidden; }
+  .cover .logo { width: 62mm; filter: brightness(1.05); }
+  .cover .rule { width: 26mm; height: 1px; background: var(--gold); margin: 0 0 8mm; }
+  .cover .eyebrow { font-size: 8pt; letter-spacing: .32em; text-transform: uppercase; color: var(--gold-l); margin-bottom: 5mm; }
+  .cover h1 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; font-size: 46pt; line-height: 1.02; margin: 0 0 6mm; letter-spacing: -.01em; }
+  .cover h1 em { color: var(--gold-l); }
+  .cover .sub { font-size: 11pt; color: rgba(255,255,255,.72); max-width: 125mm; }
+  .cover .meta { margin-top: auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6mm; border-top: 1px solid rgba(197,157,95,.45); padding-top: 7mm; }
+  .cover .meta div span { display: block; font-size: 7pt; letter-spacing: .24em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.5mm; }
+  .cover .meta div b { font-weight: 500; font-size: 10pt; color: #fff; }
+  .cover .spacer { flex: 1; }
+
+  /* Typography */
+  .kicker { font-size: 7.5pt; letter-spacing: .3em; text-transform: uppercase; color: var(--gold-d); font-weight: 600; margin-bottom: 2mm; }
+  h2 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; font-size: 24pt; line-height: 1.08; color: var(--ink); margin: 0 0 2.5mm; }
+  h2 + .lead { margin-top: 0; }
+  h3 { font-size: 10.5pt; font-weight: 600; color: var(--ink); margin: 5mm 0 2mm; letter-spacing: -.005em; }
+  h3 .num { color: var(--gold); font-weight: 600; margin-right: 2mm; }
+  .lead { font-size: 10pt; color: #444; margin: 0 0 4.5mm; }
+  p { margin: 0 0 3mm; }
+  .divider { height: 1px; background: linear-gradient(90deg, var(--gold), transparent); margin: 0 0 4.5mm; width: 40mm; }
+
+  ul.list { margin: 0 0 3mm; padding: 0; list-style: none; }
+  ul.list li { position: relative; padding-left: 5mm; margin-bottom: 1.1mm; }
+  ul.list li::before { content: ""; position: absolute; left: 0; top: 2mm; width: 1.6mm; height: 1.6mm; background: var(--gold); transform: rotate(45deg); }
+  ul.list.two { columns: 2; column-gap: 8mm; }
+  ul.list.two li { break-inside: avoid; }
+
+  /* Cards & tables */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+  .card { border: 1px solid var(--line); background: var(--soft); padding: 3.4mm 4mm; border-radius: 1.5mm; break-inside: avoid; }
+  .card h4 { margin: 0 0 1.5mm; font-size: 9.5pt; font-weight: 600; color: var(--ink); }
+  .card p { margin: 0; font-size: 9pt; color: #555; line-height: 1.5; }
+  .card .tag { display: inline-block; font-size: 6.8pt; letter-spacing: .18em; text-transform: uppercase; color: var(--gold-d); font-weight: 600; margin-bottom: 1.5mm; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 8.6pt; margin: 1mm 0 4mm; break-inside: auto; }
+  th { text-align: left; font-size: 7pt; letter-spacing: .18em; text-transform: uppercase; color: var(--gold-d); font-weight: 600; padding: 1.8mm 2.6mm; border-bottom: 1.2px solid var(--gold); background: #fff; }
+  td { padding: 1.7mm 2.6mm; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr { break-inside: avoid; }
+  td:first-child { font-weight: 600; color: var(--ink); white-space: nowrap; }
+  td.wrap { white-space: normal; }
+
+  /* Flow diagram */
+  .flow { display: flex; align-items: stretch; gap: 0; margin: 2mm 0 5mm; }
+  .flow .step { flex: 1; background: var(--ink); color: #fff; padding: 4mm; border-radius: 1.5mm; font-size: 8.6pt; line-height: 1.45; }
+  .flow .step b { display: block; color: var(--gold-l); font-size: 7pt; letter-spacing: .2em; text-transform: uppercase; margin-bottom: 1.5mm; font-weight: 600; }
+  .flow .arrow { width: 7mm; display: flex; align-items: center; justify-content: center; color: var(--gold); font-size: 13pt; }
+  .flow .split { flex: 1.15; display: flex; flex-direction: column; gap: 2.5mm; }
+  .flow .split .step { flex: 1; }
+
+  /* Email mock */
+  .mail { border: 1px solid var(--line); border-radius: 2mm; overflow: hidden; font-size: 8.8pt; break-inside: avoid; }
+  .mail .bar { background: #f3efe7; padding: 3mm 4.5mm; border-bottom: 1px solid var(--line); }
+  .mail .bar div { margin: .4mm 0; color: #555; }
+  .mail .bar b { color: var(--ink); display: inline-block; width: 18mm; font-weight: 600; }
+  .mail .body { padding: 4mm 4.5mm; font-family: Consolas, "Courier New", monospace; font-size: 8.4pt; line-height: 1.65; color: #333; background: #fff; }
+
+  /* Pricing highlight */
+  .price { background: var(--ink); color: #fff; border-radius: 2.5mm; padding: 6.5mm 8mm; position: relative; overflow: hidden; margin: 2mm 0 6mm; }
+  .price::after { content: ""; position: absolute; right: -18mm; top: -18mm; width: 70mm; height: 70mm; border: 1px solid rgba(197,157,95,.35); border-radius: 50%; }
+  .price .label { font-size: 7.5pt; letter-spacing: .3em; text-transform: uppercase; color: var(--gold-l); }
+  .price .amount { font-family: "Inter", "Segoe UI", sans-serif; font-weight: 600; letter-spacing: -.02em; font-size: 40pt; line-height: 1; color: var(--gold-l); margin: 2mm 0 1mm; }
+  .price .amount small { font-family: "Inter", sans-serif; font-size: 12pt; color: #fff; letter-spacing: .02em; margin-left: 2mm; }
+  .price .note { color: rgba(255,255,255,.75); font-size: 10pt; }
+  .price .pill { display: inline-block; margin-top: 4mm; border: 1px solid var(--gold); color: var(--gold-l); padding: 1.6mm 4mm; border-radius: 10mm; font-size: 7.5pt; letter-spacing: .2em; text-transform: uppercase; }
+
+  .inc { display: grid; grid-template-columns: 1fr 1fr; gap: 2.6mm; }
+  .inc .card h4 { display: flex; gap: 2.5mm; align-items: baseline; }
+  .inc .card h4 i { font-style: normal; color: var(--gold); font-weight: 700; font-size: 8.5pt; }
+
+  .stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3.5mm; margin: 1mm 0 6mm; }
+  .stat { border-top: 1.5px solid var(--gold); padding-top: 2.5mm; }
+  .stat b { display: block; font-family: "Inter", sans-serif; font-size: 20pt; font-weight: 600; letter-spacing: -.02em; color: var(--ink); line-height: 1.05; }
+  .stat span { font-size: 7.5pt; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 1.8mm; margin: 1mm 0 4mm; }
+  .chips span { border: 1px solid var(--line); background: #fff; padding: 1.1mm 2.8mm; border-radius: 8mm; font-size: 8pt; color: #444; }
+
+  .toc { margin-top: 4mm; }
+  .toc div { display: flex; align-items: baseline; gap: 3mm; padding: 3mm 0; border-bottom: 1px solid var(--line); font-size: 11pt; color: var(--ink); }
+  .toc div span.n { font-family: "Inter", sans-serif; font-weight: 600; color: var(--gold); font-size: 10pt; letter-spacing: .08em; width: 12mm; }
+  .toc div span.d { margin-left: auto; color: var(--muted); font-size: 8.5pt; letter-spacing: .1em; text-transform: uppercase; }
+
+  .closing { background: var(--soft); border-left: 2px solid var(--gold); padding: 3.5mm 5mm; margin-top: 4mm; font-size: 9.2pt; color: #444; }
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<section class="page cover">
+  <img class="logo" src="../public/lilasons-logo.png" alt="Lilasons RR Realty Developers" />
+  <div class="spacer"></div>
+  <div class="rule"></div>
+  <div class="eyebrow">Website Handover Document</div>
+  <h1>Lilasons RR Realty<br/><em>Developers</em></h1>
+  <p class="sub">A complete overview of the new corporate website: the platform, its features, lead management integrations, the search engine optimisation delivered, and the ongoing management plan.</p>
+  <div class="meta">
+    <div><span>Website</span><b>www.lilasonsrrrealty.com</b></div>
+    <div><span>Platform</span><b>Next.js 16 · Vercel</b></div>
+    <div><span>Date</span><b>23 December 2026</b></div>
+  </div>
+</section>
+
+<!-- ============ CONTENTS ============ -->
+<section class="page">
+  <div class="kicker">Contents</div>
+  <h2>Inside this document</h2>
+  <div class="divider"></div>
+  <div class="toc">
+    <div><span class="n">01</span>Website Overview<span class="d">What we built</span></div>
+    <div><span class="n">02</span>Technology &amp; Platform<span class="d">Stack &amp; hosting</span></div>
+    <div><span class="n">03</span>Pages &amp; Features<span class="d">Site structure</span></div>
+    <div><span class="n">04</span>Lead Management &amp; Integrations<span class="d">Email &amp; CRM</span></div>
+    <div><span class="n">05</span>Search Engine Optimisation<span class="d">Research &amp; implementation</span></div>
+    <div><span class="n">06</span>Monthly Maintenance &amp; Management Plan<span class="d">From January 2027</span></div>
+  </div>
+
+  <div class="stat-row" style="margin-top:14mm">
+    <div class="stat"><b>21</b><span>Website pages</span></div>
+    <div class="stat"><b>7</b><span>Project pages</span></div>
+    <div class="stat"><b>6</b><span>Lead forms</span></div>
+    <div class="stat"><b>2</b><span>Live integrations</span></div>
+  </div>
+  <div class="page-foot"><span>Lilasons RR Realty Developers</span><span>Website Handover</span></div>
+</section>
+
+<!-- ============ 01 OVERVIEW ============ -->
+<section class="page">
+  <div class="kicker">01 — Website Overview</div>
+  <h2>A premium digital home for the Lilasons brand</h2>
+  <div class="divider"></div>
+  <p class="lead">The new Lilasons RR Realty Developers website presents the Lilasons Group legacy and its complete portfolio of residential, plotted and commercial developments across Chhatrapati Sambhaji Nagar. It is built to inspire trust, showcase every project with clarity, and turn visitors into qualified enquiries.</p>
+
+  <div class="grid2">
+    <div class="card"><span class="tag">Experience</span><h4>Cinematic, brand-led design</h4><p>An immersive landing experience, smooth scrolling, refined motion and a gold-and-black visual identity that reflects the premium positioning of the Lilasons brand.</p></div>
+    <div class="card"><span class="tag">Portfolio</span><h4>Every project, beautifully presented</h4><p>Dedicated pages for each development with highlights, specifications, galleries, RERA details, site addresses and project-specific sales contacts.</p></div>
+    <div class="card"><span class="tag">Conversion</span><h4>Enquiries delivered instantly</h4><p>Every form on the website sends the enquiry straight to the sales inbox and pushes it into the MDOC CRM at the same moment.</p></div>
+    <div class="card"><span class="tag">Visibility</span><h4>Built to be found</h4><p>Full technical and on-page SEO for Google, Bing and AI assistants such as ChatGPT, Gemini and Perplexity, tailored to the Chhatrapati Sambhaji Nagar (Aurangabad) market.</p></div>
+    <div class="card"><span class="tag">Responsive</span><h4>Designed for every screen</h4><p>Fully responsive across mobile, tablet and desktop, with layouts and interactions tuned for phones, where most property searches begin.</p></div>
+    <div class="card"><span class="tag">Flagship</span><h4>The Crown of Chhatrapati Sambhaji Nagar</h4><p>A dedicated, sales-presentation-grade experience for the upcoming commercial landmark on Jalna Road, with its own on-page enquiry form.</p></div>
+  </div>
+
+  <h3 style="margin-top:4mm">Projects showcased</h3>
+  <table>
+    <tr><th>Project</th><th>Type</th><th>Location</th><th>Status</th></tr>
+    <tr><td>Amrut Sai Gold Star</td><td class="wrap">1–4 BHK flats · RERA P51500020039</td><td class="wrap">Golwadi, Paithan Road</td><td class="wrap">Nearing possession</td></tr>
+    <tr><td>Amrut Sai Gold Star PH-II</td><td class="wrap">4 BHK row houses · RERA P51500050887</td><td class="wrap">Golwadi, Paithan Road</td><td class="wrap">Ongoing</td></tr>
+    <tr><td>Amrut Sai Plaza PH-II</td><td class="wrap">2–4 BHK &amp; duplex · RERA P51500011307</td><td class="wrap">Near Railway Station, MIDC</td><td class="wrap">Ongoing</td></tr>
+    <tr><td>Golden Heights</td><td class="wrap">Luxury 3 &amp; 4 BHK, shops &amp; offices</td><td class="wrap">Itkheda</td><td class="wrap">Ongoing</td></tr>
+    <tr><td>Lilasons Golden Estate</td><td class="wrap">Premium N.A. plots</td><td class="wrap">Patoda</td><td class="wrap">Ongoing</td></tr>
+    <tr><td>The Crown</td><td class="wrap">Boutique offices &amp; showrooms</td><td class="wrap">Jalna Road, Mukundwadi</td><td class="wrap">Upcoming</td></tr>
+    <tr><td>Amrut Sai Solitaire</td><td class="wrap">Shops &amp; offices</td><td class="wrap">Railway Station Road</td><td class="wrap">Completed</td></tr>
+  </table>
+  <div class="page-foot"><span>Lilasons RR Realty Developers</span><span>01 · Website Overview</span></div>
+</section>
+
+<!-- ============ 02 TECH ============ -->
+<section class="page">
+  <div class="kicker">02 — Technology &amp; Platform</div>
+  <h2>Modern, fast and secure by design</h2>
+  <div class="divider"></div>
+  <p class="lead">The website is built on the same technology used by leading global brands, chosen for speed, security, search performance and ease of future growth.</p>
+
+  <table>
+    <tr><th>Layer</th><th>Technology</th><th>Why it matters</th></tr>
+    <tr><td>Framework</td><td class="wrap">Next.js 16 (App Router)</td><td class="wrap">Pages are pre-rendered on the server, so they load quickly and are fully readable by search engines.</td></tr>
+    <tr><td>Interface</td><td class="wrap">React 19 · Tailwind CSS 4</td><td class="wrap">A component-based interface that is consistent, responsive and easy to extend with new projects and sections.</td></tr>
+    <tr><td>Motion</td><td class="wrap">GSAP · Framer Motion · Lenis</td><td class="wrap">Smooth scrolling and premium, performance-friendly animations throughout the experience.</td></tr>
+    <tr><td>Hosting</td><td class="wrap">Vercel global edge network</td><td class="wrap">Fast delivery across India and worldwide, automatic HTTPS and zero-downtime deployments.</td></tr>
+    <tr><td>Email</td><td class="wrap">Resend (verified domain)</td><td class="wrap">Reliable enquiry emails sent from noreply@lilasonsrrrealty.com straight to the sales inbox.</td></tr>
+    <tr><td>CRM</td><td class="wrap">MDOC PUSH API</td><td class="wrap">Every enquiry is created as a lead in MDOC automatically, with no manual data entry.</td></tr>
+  </table>
+
+  <h3>Security &amp; reliability</h3>
+  <ul class="list">
+    <li>All API keys and credentials are stored as encrypted server-side environment variables and are never exposed to the browser.</li>
+    <li>Form submissions are processed on a secure server route, keeping CRM and email credentials fully private.</li>
+    <li>The entire website is served over HTTPS on the verified domain www.lilasonsrrrealty.com.</li>
+    <li>Duplicate enquiries from an existing mobile number are recognised and handled gracefully, so visitors always see a confirmation.</li>
+  </ul>
+
+  <h3>Brand assets</h3>
+  <ul class="list">
+    <li>The Lilasons logo is used as the browser favicon, the Apple home-screen icon and the installable app icon.</li>
+    <li>A branded share card appears whenever the website is shared on WhatsApp, Facebook, LinkedIn or X.</li>
+  </ul>
+  <div class="page-foot"><span>Lilasons RR Realty Developers</span><span>02 · Technology &amp; Platform</span></div>
+</section>
+
+<!-- ============ 03 PAGES ============ -->
+<section class="page">
+  <div class="kicker">03 — Pages &amp; Features</div>
+  <h2>Website structure</h2>
+  <div class="divider"></div>
+
+  <table>
+    <tr><th>Page</th><th>Purpose</th></tr>
+    <tr><td>Home</td><td class="wrap">Cinematic landing experience, brand story, signature showcase, trust statistics, amenities, featured projects, enquiry strip and newsletter sign-up.</td></tr>
+    <tr><td>Our Company</td><td class="wrap">The Lilasons Group legacy since 1971, design philosophy and Lilasons Cares.</td></tr>
+    <tr><td>Our Projects</td><td class="wrap">Complete portfolio with category filters, upcoming launches and frequently asked questions.</td></tr>
+    <tr><td>Project pages (7)</td><td class="wrap">Highlights, specifications, galleries, RERA numbers, site addresses and project-specific sales contacts.</td></tr>
+    <tr><td>The Crown</td><td class="wrap">Overview, highlights, airport connectivity, signature scale, the corridor, location map, key distances, floor plans, The Crowne Club, proximity, legacy and an on-page enquiry form.</td></tr>
+    <tr><td>Media</td><td class="wrap">Events, celebrations and community moments.</td></tr>
+    <tr><td>Blogs</td><td class="wrap">Five in-depth home-buying guides written for the local market.</td></tr>
+    <tr><td>Walkthrough</td><td class="wrap">Brand film and project walkthrough videos.</td></tr>
+    <tr><td>Contact Us</td><td class="wrap">Office address, map, phone, WhatsApp, email and the main enquiry form.</td></tr>
+    <tr><td>Legal</td><td class="wrap">Privacy Policy and Terms &amp; Conditions.</td></tr>
+  </table>
+
+  <h3>Experience features</h3>
+  <ul class="list two">
+    <li>Grouped projects menu: Ongoing, Upcoming and Completed</li>
+    <li>Smooth, momentum-based scrolling on desktop</li>
+    <li>Native, touch-optimised scrolling on mobile</li>
+    <li>Scroll position restored when returning to a page</li>
+    <li>Animated back-to-top control in the footer</li>
+    <li>One-tap call and WhatsApp on project pages</li>
+    <li>"Enquire Now" buttons that glide to the on-page form</li>
+    <li>Floor plan download with lead capture</li>
+    <li>Optimised imagery and lazy-loaded galleries</li>
+    <li>Accessible markup and descriptive image text</li>
+  </ul>
+  <div class="page-foot"><span>Lilasons RR Realty Developers</span><span>03 · Pages &amp; Features</span></div>
+</section>
+
+<!-- ============ 04 LEADS ============ -->
+<section class="page">
+  <div class="kicker">04 — Lead Management &amp; Integrations</div>
+  <h2>Every enquiry, captured and delivered</h2>
+  <div class="divider"></div>
+  <p class="lead">All six website forms are connected to one secure lead pipeline. Within seconds of a visitor pressing submit, the enquiry reaches the sales team by email and is created as a lead in the MDOC CRM.</p>
+
+  <div class="flow">
+    <div class="step"><b>Step 1</b>Visitor submits any form on the website</div>
+    <div class="arrow">→</div>
+    <div class="step"><b>Step 2</b>Secure server route validates and processes the enquiry</div>
+    <div class="arrow">→</div>
+    <div class="split">
+      <div class="step"><b>Email</b>Sent to sales@lilasonsrrrealty.com</div>
+      <div class="step"><b>CRM</b>Lead created in MDOC</div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div>
+      <h3 style="margin-top:0">Connected forms</h3>
+      <ul class="list">
+        <li>Contact Us enquiry form</li>
+        <li>Home page enquiry strip</li>
+        <li>Home page story section enquiry</li>
+        <li>Newsletter subscription</li>
+        <li>The Crown enquiry form</li>
+        <li>The Crown floor plan download</li>
+      </ul>
+      <h3>MDOC CRM integration</h3>
+      <ul class="list">
+        <li>Leads pushed through the MDOC PUSH API in real time</li>
+        <li>Tagged with Source "Digitals" and Source Detail "WebSite"</li>
+        <li>Name, mobile, email, project and message mapped to CRM fields</li>
+        <li>Separate API key support for The Crown</li>
+        <li>Existing mobile numbers recognised as duplicates</li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Sample enquiry email</h3>
+      <div class="mail">
+        <div class="bar">
+          <div><b>From</b>Lilasons RR Realty &lt;noreply@lilasonsrrrealty.com&gt;</div>
+          <div><b>To</b>sales@lilasonsrrrealty.com</div>
+          <div><b>Reply-To</b>The visitor's email address</div>
+          <div><b>Subject</b>Website lead — Amrut Sai Gold Star — Rahul Patil</div>
+        </div>
+        <div class="body">
+          New website lead<br/><br/>
+          Type: enquiry<br/>
+          Form: Contact Page<br/>
+          Project: Amrut Sai Gold Star<br/>
+          Name: Rahul Patil<br/>
+          Email: rahul.patil@gmail.com<br/>
+          Phone: 98XXXXXX10<br/>
+          Interest: 2 BHK<br/>
+          Message: Please share price and site visit timing.<br/><br/>
+          Received: 2026-12-20T10:42:18Z
+        </div>
+      </div>
+      <p style="font-size:8.5pt;color:var(--muted);margin-top:2.5mm">Pressing Reply in the inbox responds directly to the visitor.</p>
+    </div>
+  </div>
+  <div class="page-foot"><span>Lilasons RR Realty Developers</span><span>04 · Lead Management</span></div>
+</section>
+
+<!-- ============ 05 SEO (1) ============ -->
+<section class="page">
+  <div class="kicker">05 — Search Engine Optimisation</div>
+  <h2>Market research &amp; keyword strategy</h2>
+  <div class="divider"></div>
+  <p class="lead">The SEO work began with research into how property buyers in Chhatrapati Sambhaji Nagar search, and how the leading developers in the city appear on Google, on property portals and in AI assistants.</p>
+
+  <h3><span class="num">5.1</span>Competitor landscape analysed</h3>
+  <div class="chips">
+    <span>Nabhraj Group</span><span>Sara Builders &amp; Developers</span><span>Khinvasara Group</span><span>Disha Group</span><span>Bhaishree Realty</span><span>Baheti Housing</span><span>Nath Group</span><span>Manjeet Pride Group</span><span>Adinath Constructions</span><span>Yash Constructions</span><span>Vikas Developers</span>
+  </div>
+
+  <h3><span class="num">5.2</span>Key findings</h3>
+  <ul class="list">
+    <li><b>Dual city name:</b> buyers search for both "Aurangabad" and "Chhatrapati Sambhaji Nagar", so every page title and description uses both.</li>
+    <li><b>Locality-led searches:</b> the highest-intent searches combine a locality (Paithan Road, Golwadi, Jalna Road, Railway Station, Itkheda, Patoda) with a home type such as 2 BHK, 3 BHK, row house or NA plot.</li>
+    <li><b>Legacy as a differentiator:</b> the Lilasons Group legacy since 1971 predates almost every competitor and is now featured prominently in search listings.</li>
+    <li><b>Trust signals:</b> RERA registration numbers are a strong buyer and search-engine trust factor and are now published on every relevant page and in structured data.</li>
+  </ul>
+
+  <h3><span class="num">5.3</span>Keyword clusters targeted</h3>
+  <table>
+    <tr><th>Cluster</th><th>Example keywords</th></tr>
+    <tr><td>Brand</td><td class="wrap">Lilasons RR Realty Developers, Lilasons Group, Lilasons developers</td></tr>
+    <tr><td>Developer</td><td class="wrap">builders in Chhatrapati Sambhaji Nagar, best builders in Aurangabad, top real estate developers Aurangabad, RERA registered projects</td></tr>
+    <tr><td>Residential</td><td class="wrap">flats for sale in Chhatrapati Sambhaji Nagar, 2 BHK flats Aurangabad, flats in Golwadi, flats near railway station Aurangabad, luxury flats in Aurangabad</td></tr>
+    <tr><td>Row houses</td><td class="wrap">row houses in Aurangabad, 4 BHK row house Chhatrapati Sambhaji Nagar, row houses on Paithan Road</td></tr>
+    <tr><td>Plots</td><td class="wrap">NA plots in Aurangabad, plots in Patoda, gated plots Chhatrapati Sambhaji Nagar</td></tr>
+    <tr><td>Commercial</td><td class="wrap">office space for sale Aurangabad, office space Jalna Road, showroom for sale Jalna Road, commercial property near Aurangabad airport</td></tr>
+    <tr><td>Project names</td><td class="wrap">Amrut Sai Gold Star, Amrut Sai Plaza PH-II, Golden Heights, Lilasons Golden Estate, The Crown of Chhatrapati Sambhaji Nagar</td></tr>
+  </table>
+  <div class="page-foot"><span>Lilasons RR Realty Developers</span><span>05 · SEO — Research</span></div>
+</section>
+
+<!-- ============ 05 SEO (2) ============ -->
+<section class="page">
+  <div class="kicker">05 — Search Engine Optimisation</div>
+  <h2>On-page &amp; technical SEO delivered</h2>
+  <div class="divider"></div>
+
+  <h3><span class="num">5.4</span>Page titles &amp; descriptions</h3>
+  <p>Every page has a unique, keyword-focused title and description, written to fit Google's display limits so listings appear in full.</p>
+  <table>
+    <tr><th>Page</th><th>Search title</th></tr>
+    <tr><td>Home</td><td class="wrap">Lilasons RR Realty | Builders in Chhatrapati Sambhaji Nagar, Aurangabad</td></tr>
+    <tr><td>Projects</td><td class="wrap">New Projects in Chhatrapati Sambhaji Nagar</td></tr>
+    <tr><td>Gold Star</td><td class="wrap">Amrut Sai Gold Star: 1–4 BHK Flats, Golwadi</td></tr>
+    <tr><td>Gold Star PH-II</td><td class="wrap">Amrut Sai Gold Star PH-II: 4 BHK Row Houses</td></tr>
+    <tr><td>Plaza PH-II</td><td class="wrap">Amrut Sai Plaza PH-II: Flats near Railway Station</td></tr>
+    <tr><td>Golden Heights</td><td class="wrap">Golden Heights: Luxury 3 &amp; 4 BHK Flats, Itkheda</td></tr>
+    <tr><td>Golden Estate</td><td class="wrap">Lilasons Golden Estate: NA Plots in Patoda</td></tr>
+    <tr><td>The Crown</td><td class="wrap">The Crown of Chhatrapati Sambhaji Nagar | Offices on Jalna Road</td></tr>
+    <tr><td>Solitaire</td><td class="wrap">Amrut Sai Solitaire: Shops &amp; Offices, Station Road</td></tr>
+    <tr><td>Our Company</td><td class="wrap">About Lilasons Group — Builders Since 1971</td></tr>
+    <tr><td>Contact</td><td class="wrap">Contact Us &amp; Book a Site Visit</td></tr>
+  </table>
+
+  <h3><span class="num">5.5</span>Technical SEO</h3>
+  <ul class="list">
+    <li><b>Canonical URLs</b> on every page, consolidating ranking strength onto one official address per page, including the home page.</li>
+    <li><b>XML sitemap</b> at /sitemap.xml listing all 21 pages with priorities and update frequencies, generated automatically as projects and blogs are added.</li>
+    <li><b>robots.txt</b> allowing all search engines, with private API routes excluded.</li>
+    <li><b>Search snippet controls</b> enabling large image previews and full-length snippets in Google results.</li>
+    <li><b>Keyword-rich meta tags</b> combining brand, city, locality and project keywords on every page.</li>
+    <li><b>Local signals:</b> Indian English language setting and geo tags for Chhatrapati Sambhaji Nagar, Maharashtra.</li>
+    <li><b>Social sharing tags</b> (Open Graph and X cards) with the branded share image on every page.</li>
+    <li><b>Web app manifest</b> with Lilasons icons and brand colours.</li>
+    <li><b>Search Console and Bing Webmaster verification</b> built in and activated through secure environment settings.</li>
+    <li><b>Heading structure:</b> one descriptive main heading per page, with brand and city keywords on the home page.</li>
+  </ul>
+  <div class="page-foot"><span>Lilasons RR Realty Developers</span><span>05 · SEO — On-page &amp; Technical</span></div>
+</section>
+
+<!-- ============ 05 SEO (3) ============ -->
+<section class="page">
+  <div class="kicker">05 — Search Engine Optimisation</div>
+  <h2>Structured data &amp; AI search visibility</h2>
+  <div class="divider"></div>
+
+  <h3><span class="num">5.6</span>Structured data (Schema.org)</h3>
+  <p>Machine-readable information has been added to every page, so Google, Bing and AI assistants understand exactly who Lilasons is, what it builds and where.</p>
+  <table>
+    <tr><th>Schema</th><th>Where</th><th>What it describes</th></tr>
+    <tr><td>Real Estate Agent / Organisation</td><td class="wrap">All pages</td><td class="wrap">Company name, logo, office address, phone numbers, email, opening hours, service area and sales contacts.</td></tr>
+    <tr><td>WebSite</td><td class="wrap">All pages</td><td class="wrap">Official website identity and publisher.</td></tr>
+    <tr><td>Apartment Complex / Residence / Place</td><td class="wrap">Each project</td><td class="wrap">Project name, description, address, photos, amenities and MahaRERA registration number.</td></tr>
+    <tr><td>Item List</td><td class="wrap">Projects</td><td class="wrap">The complete Lilasons portfolio.</td></tr>
+    <tr><td>FAQ Page</td><td class="wrap">Projects</td><td class="wrap">Eight buyer questions with factual answers.</td></tr>
+    <tr><td>Blog Posting</td><td class="wrap">Each blog</td><td class="wrap">Headline, publish date, image, keywords and publisher.</td></tr>
+    <tr><td>Breadcrumb List</td><td class="wrap">Inner pages</td><td class="wrap">Page hierarchy shown as a navigation trail in Google results.</td></tr>
+  </table>
+
+  <h3><span class="num">5.7</span>AI search optimisation</h3>
+  <p>Buyers increasingly ask ChatGPT, Gemini, Perplexity and Google AI Overviews for builder recommendations. The website has been prepared so these assistants can find, understand and accurately describe Lilasons.</p>
+  <ul class="list">
+    <li><b>AI crawler access:</b> robots.txt explicitly welcomes GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, PerplexityBot, Google-Extended, Applebot-Extended, Bingbot and others.</li>
+    <li><b>llms.txt fact sheet:</b> a clean, structured summary of the company, every project, RERA numbers and contact details, published at /llms.txt for AI systems.</li>
+    <li><b>Answer-ready FAQ:</b> a visible FAQ section on the Projects page answers the questions buyers ask most, in a format AI assistants readily quote.</li>
+    <li><b>Consistent business details:</b> name, address and phone appear identically in page content and structured data, a key trust signal for both search and AI.</li>
+    <li><b>Factual, crawlable content:</b> project facts such as units, acreage, configurations and RERA numbers are published as plain text on every page.</li>
+  </ul>
+
+  <h3><span class="num">5.8</span>Content</h3>
+  <ul class="list">
+    <li>Five SEO-focused blog guides covering home selection, amenities, RERA and developer legacy, investment corridors, and a first-time buyer checklist.</li>
+    <li>Descriptive image text across project imagery for image search and accessibility.</li>
+  </ul>
+  <div class="page-foot"><span>Lilasons RR Realty Developers</span><span>05 · SEO — Structured Data &amp; AI</span></div>
+</section>
+
+<!-- ============ 06 PLAN ============ -->
+<section class="page">
+  <div class="kicker">06 — Future Scope</div>
+  <h2>Monthly Maintenance &amp; Website Management Plan</h2>
+  <div class="divider"></div>
+  <p class="lead">A website grows in value when it is actively managed. Our monthly plan keeps the Lilasons website secure, current and continuously climbing in search, so the team can focus on selling while we take care of everything digital.</p>
+
+  <div class="price">
+    <div class="label">All-inclusive monthly plan</div>
+    <div class="amount">₹10,000<small>/ month</small></div>
+    <div class="note">Complete website maintenance, management, SEO and support in one plan.</div>
+    <div class="pill">Starting January 2027</div>
+  </div>
+
+  <div class="inc">
+    <div class="card"><h4><i>01</i>Complete website maintenance</h4><p>Ongoing technical upkeep, security, performance monitoring and platform updates.</p></div>
+    <div class="card"><h4><i>02</i>24/7 support</h4><p>Round-the-clock support for any website issue, question or urgent request.</p></div>
+    <div class="card"><h4><i>03</i>Unlimited website updates</h4><p>Any content or design changes, new project additions, blogs, media, events and updates.</p></div>
+    <div class="card"><h4><i>04</i>Monthly SEO planning</h4><p>Keyword planning with title, description and metadata updates every month.</p></div>
+    <div class="card"><h4><i>05</i>Google Business Profile</h4><p>Complete profile setup and monthly management, including posts, photos and updates.</p></div>
+    <div class="card"><h4><i>06</i>Google Search Console</h4><p>Setup and monthly management, with sitemap submission and index monitoring.</p></div>
+    <div class="card"><h4><i>07</i>Bing Webmaster profile</h4><p>Setup and management for visibility on Bing and the AI assistants powered by it.</p></div>
+    <div class="card"><h4><i>08</i>1–2 SEO blogs every month</h4><p>Professionally written and published articles targeting high-value local keywords.</p></div>
+    <div class="card"><h4><i>09</i>API support</h4><p>Monitoring and support for the email and MDOC CRM lead integrations.</p></div>
+    <div class="card"><h4><i>10</i>Monthly competitor analysis</h4><p>Tracking of leading local developers, with SEO enhancements based on the findings.</p></div>
+  </div>
+
+  <div class="closing">Thank you for the opportunity to build the digital home of Lilasons RR Realty Developers. We look forward to helping the brand grow its presence and its enquiries in the months ahead.</div>
+  <div class="page-foot"><span>Lilasons RR Realty Developers</span><span>06 · Monthly Plan</span></div>
+</section>
+
+</body>
+</html>

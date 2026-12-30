@@ -1,10 +1,13 @@
 import HomeView from "@/components/home/HomeView";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata = {
-  title: "Lilasons RR Realty Developers | Home",
+export const metadata = pageMeta({
+  absoluteTitle: "Lilasons RR Realty | Builders in Chhatrapati Sambhaji Nagar, Aurangabad",
+  title: "Lilasons RR Realty Developers",
   description:
-    "Lilasons RR Realty Developers — excellency redefined. Explore homes, row houses, and commercial projects in Chhatrapati Sambhaji Nagar.",
-};
+    "Trusted builders in Chhatrapati Sambhaji Nagar (Aurangabad), Lilasons Group legacy since 1971. RERA flats, row houses, NA plots & offices on Paithan Road & Jalna Road.",
+  path: "/",
+});
 
 export default function HomePage() {
   return <HomeView />;

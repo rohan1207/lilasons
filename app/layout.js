@@ -3,6 +3,8 @@ import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
 import ScrollRestoration from "@/components/ScrollRestoration";
 import MobileGate from "@/components/MobileGate";
+import JsonLd from "@/components/seo/JsonLd";
+import { CORE_KEYWORDS, SITE_URL, organizationLd, websiteLd } from "@/lib/seo";
 
 const interTight = Inter_Tight({
   variable: "--font-tsk",
@@ -18,16 +20,50 @@ const cormorant = Cormorant_Garamond({
   display: "swap",
 });
 
+const DEFAULT_TITLE = "Lilasons RR Realty | Builders in Chhatrapati Sambhaji Nagar, Aurangabad";
+const DEFAULT_DESCRIPTION =
+  "Trusted builders in Chhatrapati Sambhaji Nagar (Aurangabad), Lilasons Group legacy since 1971. RERA flats, row houses, NA plots & offices on Paithan Road & Jalna Road.";
+
+export const viewport = {
+  themeColor: "#0a0a0a",
+};
+
 export const metadata = {
-  metadataBase: new URL("https://www.lilasonsrrrealty.com"),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default:
-      "Lilasons RR Realty Developers | Homes & Flats in Chhatrapati Sambhaji Nagar",
-    template: "%s | Lilasons RR Realty Developers",
+    default: DEFAULT_TITLE,
+    template: "%s | Lilasons RR Realty",
   },
-  description:
-    "Lilasons RR Realty Developers — Excellency Redefined. Building a Better Tomorrow. Residential & commercial projects in Chhatrapati Sambhaji Nagar, Maharashtra.",
+  description: DEFAULT_DESCRIPTION,
+  keywords: CORE_KEYWORDS,
   applicationName: "Lilasons RR Realty Developers",
+  authors: [{ name: "Lilasons RR Realty Developers", url: SITE_URL }],
+  creator: "Lilasons RR Realty Developers",
+  publisher: "Lilasons RR Realty Developers",
+  category: "Real Estate",
+  alternates: { canonical: "/" },
+  formatDetection: { telephone: true, email: true, address: true },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
+    other: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
+      ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION }
+      : undefined,
+  },
+  other: {
+    "geo.region": "IN-MH",
+    "geo.placename": "Chhatrapati Sambhaji Nagar (Aurangabad)",
+  },
   icons: {
     icon: [
       { url: "/icon.png", type: "image/png" },
@@ -38,12 +74,10 @@ export const metadata = {
   openGraph: {
     type: "website",
     locale: "en_IN",
-    url: "https://www.lilasonsrrrealty.com",
+    url: "/",
     siteName: "Lilasons RR Realty Developers",
-    title:
-      "Lilasons RR Realty Developers | Homes & Flats in Chhatrapati Sambhaji Nagar",
-    description:
-      "Excellency Redefined. Building a Better Tomorrow — residential & commercial projects in Chhatrapati Sambhaji Nagar.",
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
     images: [
       {
         url: "/og-share.jpg",
@@ -55,10 +89,8 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title:
-      "Lilasons RR Realty Developers | Homes & Flats in Chhatrapati Sambhaji Nagar",
-    description:
-      "Excellency Redefined. Building a Better Tomorrow — residential & commercial projects in Chhatrapati Sambhaji Nagar.",
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
     images: ["/og-share.jpg"],
   },
 };
@@ -66,10 +98,11 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html
-      lang="en"
+      lang="en-IN"
       className={`${interTight.variable} ${cormorant.variable} h-full antialiased`}
     >
       <body className="min-h-full font-sans">
+        <JsonLd data={[organizationLd(), websiteLd()]} />
         <SmoothScroll>
           <ScrollRestoration />
           <MobileGate>{children}</MobileGate>

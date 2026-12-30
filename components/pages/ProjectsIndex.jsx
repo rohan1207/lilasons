@@ -9,6 +9,8 @@ import SectionEyebrow from "@/components/layout/SectionEyebrow";
 import IconArrow from "@/components/IconArrow";
 import { getCatalogProjects, PROJECT_CATEGORIES, PROJECTS_PAGE } from "@/lib/projects";
 import UpcomingProjects from "@/components/home/UpcomingProjects";
+import FaqSection from "@/components/seo/FaqSection";
+import { PROJECT_FAQS } from "@/lib/faqs";
 
 const ease = [0.22, 1, 0.36, 1];
 
@@ -186,6 +188,8 @@ export default function ProjectsIndex() {
           </motion.div>
         </div>
       </section>
+
+      <FaqSection faqs={PROJECT_FAQS} />
 
       <section className="border-t border-black/10 bg-[#f5f5f3] px-5 py-16 sm:px-8 md:px-12 md:py-24 lg:px-14">
         <Reveal className="mx-auto flex max-w-[1600px] flex-col items-start justify-between gap-8 md:flex-row md:items-center">
